@@ -55,3 +55,30 @@ describe("POST /transactions", () => {
     expect(blockchain.chain).toHaveLength(1);
   });
 });
+describe("POST /mine", () => {
+  it("should mine pending transactions and return the new block", async () => {
+    const blockchain = new Blockchain();
+    const app = createApp(blockchain);
+
+    const transaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "COFFEE-001",
+      weightKg: 50,
+    };
+
+    await request(app).post("/transactions").send(transaction).expect(201);
+
+    const response = await request(app).post("/mine");
+
+    expect(response.status).toBe(201);
+    expect(response.body.index).toBe(1);
+    expect(response.body.transactions).toEqual([transaction]);
+    expect(response.body.previousHash).toBe(blockchain.chain[0].hash);
+    expect(response.body.hash.startsWith("0")).toBe(true);
+    expect(blockchain.chain).toHaveLength(2);
+    expect(response.body).toEqual(blockchain.chain[1]);
+    expect(blockchain.pendingTransactions).toEqual([]);
+    expect(blockchain.isChainValid()).toBe(true);
+  });
+});
