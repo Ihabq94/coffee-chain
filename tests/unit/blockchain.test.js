@@ -22,3 +22,21 @@ describe("Blockchain initialization", () => {
     expect(blockchain.pendingTransactions).toEqual([]);
   });
 });
+describe("Pending transactions", () => {
+  it("should add a coffee transaction to pending transactions", () => {
+    const blockchain = new Blockchain();
+
+    const transaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "COFFEE-001",
+      weightKg: 50,
+    };
+
+    blockchain.addTransaction(transaction);
+
+    expect(blockchain.pendingTransactions).toHaveLength(1);
+    expect(blockchain.pendingTransactions[0]).toEqual(transaction);
+    expect(blockchain.chain).toHaveLength(1);
+  });
+});

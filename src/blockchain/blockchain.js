@@ -14,4 +14,8 @@ export class Blockchain {
       previousHash: "0",
     });
   }
+
+  addTransaction(transaction) {
+    // Transaction logic will be implemented in the GREEN phase.
+  }
 }
