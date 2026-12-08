@@ -20,6 +20,12 @@ export function createApp(blockchain = new Blockchain()) {
   });
 
   app.post("/mine", (req, res) => {
+    if (blockchain.pendingTransactions.length === 0) {
+      return res.status(400).json({
+        error: "No pending transactions to mine.",
+      });
+    }
+
     const newBlock = blockchain.minePendingTransactions();
 
     res.status(201).json(newBlock);
