@@ -16,6 +16,6 @@ export class Blockchain {
   }
 
   addTransaction(transaction) {
-    // Transaction logic will be implemented in the GREEN phase.
+    this.pendingTransactions.push(transaction);
   }
 }
