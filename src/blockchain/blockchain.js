@@ -1,4 +1,4 @@
-import { Block } from "./block.js";
+import { Block, calculateHash } from "./block.js";
 
 export class Blockchain {
   constructor() {
@@ -38,6 +38,19 @@ export class Blockchain {
   }
 
   isChainValid() {
-    // Validation logic will be implemented in the GREEN phase.
+    for (let i = 1; i < this.chain.length; i++) {
+      const currentBlock = this.chain[i];
+      const previousBlock = this.chain[i - 1];
+
+      if (currentBlock.hash !== calculateHash(currentBlock)) {
+        return false;
+      }
+
+      if (currentBlock.previousHash !== previousBlock.hash) {
+        return false;
+      }
+    }
+
+    return true;
   }
 }
