@@ -82,3 +82,33 @@ describe("POST /mine", () => {
     expect(blockchain.isChainValid()).toBe(true);
   });
 });
+describe("Transaction input validation", () => {
+  const validTransaction = {
+    sender: "Coffee Farm",
+    recipient: "Roastery",
+    batchId: "COFFEE-001",
+    weightKg: 50,
+  };
+
+  it.each([
+    ["missing sender", { sender: undefined }],
+    ["empty recipient", { recipient: " " }],
+    ["missing batchId", { batchId: undefined }],
+    ["invalid batchId type", { batchId: 123 }],
+    ["missing weight", { weightKg: undefined }],
+    ["zero weight", { weightKg: 0 }],
+    ["negative weight", { weightKg: -10 }],
+    ["invalid weight type", { weightKg: "50" }],
+  ])("should reject a transaction with %s", async (_, changes) => {
+    const blockchain = new Blockchain();
+    const app = createApp(blockchain);
+
+    const response = await request(app)
+      .post("/transactions")
+      .send({ ...validTransaction, ...changes });
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toEqual(expect.any(String));
+    expect(blockchain.pendingTransactions).toHaveLength(0);
+  });
+});
