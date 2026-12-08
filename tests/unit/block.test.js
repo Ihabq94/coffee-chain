@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createHash } from "node:crypto";
-import { calculateHash } from "../../src/blockchain/block.js";
+import { calculateHash, Block } from "../../src/blockchain/block.js";
 
 describe("Block hashing", () => {
   it("should generate the correct SHA-256 hash", () => {
@@ -17,5 +17,21 @@ describe("Block hashing", () => {
       .digest("hex");
 
     expect(calculateHash(block)).toBe(expectedHash);
+  });
+});
+describe("Proof-of-Work mining", () => {
+  it("should mine a block with a hash matching the difficulty", () => {
+    const block = new Block({
+      index: 1,
+      timestamp: 1000,
+      transactions: [],
+      previousHash: "0",
+    });
+
+    block.mineBlock(1);
+
+    expect(block.hash.startsWith("0")).toBe(true);
+    expect(block.hash).toBe(calculateHash(block));
+    expect(block.nonce).toBeGreaterThan(0);
   });
 });

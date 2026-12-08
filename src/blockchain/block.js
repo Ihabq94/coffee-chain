@@ -11,3 +11,17 @@ export function calculateHash(block) {
 
   return createHash("sha256").update(data).digest("hex");
 }
+export class Block {
+  constructor({ index, timestamp, transactions, previousHash }) {
+    this.index = index;
+    this.timestamp = timestamp;
+    this.transactions = transactions;
+    this.previousHash = previousHash;
+    this.nonce = 0;
+    this.hash = calculateHash(this);
+  }
+
+  mineBlock(difficulty) {
+    // Mining logic will be implemented in the GREEN phase.
+  }
+}
