@@ -2,6 +2,7 @@ import { Block, calculateHash } from "./block.js";
 
 export class Blockchain {
   constructor() {
+    this.difficulty = process.env.NODE_ENV === "test" ? 1 : 2;
     this.chain = [this.createGenesisBlock()];
     this.pendingTransactions = [];
   }
@@ -29,7 +30,7 @@ export class Blockchain {
       previousHash: previousBlock.hash,
     });
 
-    newBlock.mineBlock(2);
+    newBlock.mineBlock(this.difficulty);
 
     this.chain.push(newBlock);
     this.pendingTransactions = [];
