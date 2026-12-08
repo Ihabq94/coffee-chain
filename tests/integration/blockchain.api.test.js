@@ -112,3 +112,16 @@ describe("Transaction input validation", () => {
     expect(blockchain.pendingTransactions).toHaveLength(0);
   });
 });
+describe("Mining error handling", () => {
+  it("should reject mining when there are no pending transactions", async () => {
+    const blockchain = new Blockchain();
+    const app = createApp(blockchain);
+
+    const response = await request(app).post("/mine");
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toEqual(expect.any(String));
+    expect(blockchain.chain).toHaveLength(1);
+    expect(blockchain.pendingTransactions).toEqual([]);
+  });
+});
