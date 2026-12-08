@@ -22,6 +22,11 @@ export class Block {
   }
 
   mineBlock(difficulty) {
-    // Mining logic will be implemented in the GREEN phase.
+    const target = "0".repeat(difficulty);
+
+    while (!this.hash.startsWith(target)) {
+      this.nonce++;
+      this.hash = calculateHash(this);
+    }
   }
 }
