@@ -6,7 +6,7 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage --coverage.include=\"src/**/*.js\"",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js"
   },
