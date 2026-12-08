@@ -1,5 +1,6 @@
 import express from "express";
 import { Blockchain } from "./blockchain/blockchain.js";
+import { validateTransaction } from "./middleware/validateTransaction.js";
 
 export function createApp(blockchain = new Blockchain()) {
   const app = express();
@@ -10,7 +11,7 @@ export function createApp(blockchain = new Blockchain()) {
     res.status(200).json(blockchain.chain);
   });
 
-  app.post("/transactions", (req, res) => {
+  app.post("/transactions", validateTransaction, (req, res) => {
     const transaction = req.body;
 
     blockchain.addTransaction(transaction);
