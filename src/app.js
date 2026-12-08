@@ -18,5 +18,11 @@ export function createApp(blockchain = new Blockchain()) {
     res.status(201).json(transaction);
   });
 
+  app.post("/mine", (req, res) => {
+    const newBlock = blockchain.minePendingTransactions();
+
+    res.status(201).json(newBlock);
+  });
+
   return app;
 }
