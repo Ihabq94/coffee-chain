@@ -6,5 +6,9 @@ export function createApp(blockchain = new Blockchain()) {
 
   app.use(express.json());
 
+  app.get("/blockchain", (req, res) => {
+    res.status(200).json(blockchain.chain);
+  });
+
   return app;
 }
