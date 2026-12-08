@@ -18,4 +18,8 @@ export class Blockchain {
   addTransaction(transaction) {
     this.pendingTransactions.push(transaction);
   }
+
+  minePendingTransactions() {
+    // Mining logic will be implemented in the GREEN phase.
+  }
 }
