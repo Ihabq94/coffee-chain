@@ -10,5 +10,13 @@ export function createApp(blockchain = new Blockchain()) {
     res.status(200).json(blockchain.chain);
   });
 
+  app.post("/transactions", (req, res) => {
+    const transaction = req.body;
+
+    blockchain.addTransaction(transaction);
+
+    res.status(201).json(transaction);
+  });
+
   return app;
 }
