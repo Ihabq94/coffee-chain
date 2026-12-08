@@ -20,6 +20,20 @@ export class Blockchain {
   }
 
   minePendingTransactions() {
-    // Mining logic will be implemented in the GREEN phase.
+    const previousBlock = this.chain[this.chain.length - 1];
+
+    const newBlock = new Block({
+      index: this.chain.length,
+      timestamp: Date.now(),
+      transactions: [...this.pendingTransactions],
+      previousHash: previousBlock.hash,
+    });
+
+    newBlock.mineBlock(2);
+
+    this.chain.push(newBlock);
+    this.pendingTransactions = [];
+
+    return newBlock;
   }
 }
