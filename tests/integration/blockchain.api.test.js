@@ -34,3 +34,24 @@ describe("GET /blockchain", () => {
     expect(response.body).toEqual(blockchain.chain);
   });
 });
+describe("POST /transactions", () => {
+  it("should accept and store a new coffee transaction", async () => {
+    const blockchain = new Blockchain();
+    const app = createApp(blockchain);
+
+    const transaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "COFFEE-001",
+      weightKg: 50,
+    };
+
+    const response = await request(app).post("/transactions").send(transaction);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual(transaction);
+    expect(blockchain.pendingTransactions).toHaveLength(1);
+    expect(blockchain.pendingTransactions[0]).toEqual(transaction);
+    expect(blockchain.chain).toHaveLength(1);
+  });
+});
