@@ -36,4 +36,8 @@ export class Blockchain {
 
     return newBlock;
   }
+
+  isChainValid() {
+    // Validation logic will be implemented in the GREEN phase.
+  }
 }

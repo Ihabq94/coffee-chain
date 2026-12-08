@@ -73,3 +73,46 @@ describe("Mining pending transactions", () => {
     expect(blockchain.pendingTransactions).toEqual([]);
   });
 });
+describe("Blockchain validation", () => {
+  function createMinedBlockchain() {
+    const blockchain = new Blockchain();
+
+    blockchain.addTransaction({
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "COFFEE-001",
+      weightKg: 50,
+    });
+
+    blockchain.minePendingTransactions();
+
+    return blockchain;
+  }
+
+  it("should return true for a valid blockchain", () => {
+    const blockchain = createMinedBlockchain();
+
+    expect(blockchain.isChainValid()).toBe(true);
+  });
+
+  it("should detect tampered transaction data", () => {
+    const blockchain = createMinedBlockchain();
+
+    blockchain.chain[1].transactions[0].weightKg = 999;
+
+    expect(blockchain.isChainValid()).toBe(false);
+  });
+
+  it("should detect an invalid previous hash", () => {
+    const blockchain = createMinedBlockchain();
+
+    const block = blockchain.chain[1];
+    block.previousHash = "invalid-hash";
+    block.hash = calculateHash(block);
+    block.mineBlock(2);
+    // Recalculate the hash to isolate the broken chain link.
+    expect(block.hash).toBe(calculateHash(block));
+
+    expect(blockchain.isChainValid()).toBe(false);
+  });
+});
