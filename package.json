@@ -1,0 +1,31 @@
+{
+  "name": "coffee-chain",
+  "version": "1.0.0",
+  "description": "A Proof-of-Work blockchain REST API for Fair Trade coffee supply chain traceability.",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ihabq94/coffee-chain.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ihabq94/coffee-chain/issues"
+  },
+  "homepage": "https://github.com/Ihabq94/coffee-chain#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}
